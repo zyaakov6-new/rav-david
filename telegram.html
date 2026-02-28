@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שיעורי טלגרם | הרב דוד מנחם</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tg-page-hero {
+      background: linear-gradient(135deg, #0D3B52 0%, #1A6A8A 50%, var(--clr-primary) 100%);
+      padding: calc(var(--nav-h) + 4rem) 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .tg-page-hero::before {
+      content: '✈️';
+      position: absolute;
+      bottom: -4rem;
+      left: 2rem;
+      font-size: 20rem;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+    .tg-page-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--clr-white);
+      margin-bottom: 0.75rem;
+    }
+    .tg-page-hero p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+    }
+    .tg-filter-bar {
+      background: var(--clr-white);
+      border-bottom: 1px solid var(--clr-border);
+      padding: 1.25rem 0;
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 90;
+    }
+    .tg-filter-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--clr-text-soft);
+      white-space: nowrap;
+    }
+    .tg-filter-inner .tag-btn {
+      background: var(--clr-parchment);
+      color: var(--clr-text-mid);
+      border-color: var(--clr-border);
+    }
+    .tg-filter-inner .tag-btn:hover,
+    .tg-filter-inner .tag-btn.active {
+      background: var(--clr-primary);
+      color: var(--clr-white);
+      border-color: var(--clr-primary);
+    }
+    .tg-main { padding: 3rem 0 5rem; }
+    .tg-results-info {
+      font-size: 0.88rem;
+      color: var(--clr-text-soft);
+      margin-bottom: 1.5rem;
+    }
+    .tg-full-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .tg-card-full {
+      background: var(--clr-white);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+    .tg-card-full:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--clr-primary-lt);
+    }
+    .tg-card-full .tg-header { margin-bottom: 1rem; display: flex; align-items: center; gap: .75rem; }
+    .tg-card-full .tg-num   { font-size: .8rem; font-weight: 700; color: var(--clr-primary); }
+    .tg-card-full .tg-date  { font-size: .72rem; color: var(--clr-text-soft); }
+    .tg-card-full h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      margin-bottom: .5rem;
+      line-height: 1.4;
+    }
+    .tg-card-full p  { font-size: .86rem; color: var(--clr-text-soft); line-height: 1.7; margin-bottom: 1rem; }
+    .tg-card-full .tg-tags .tg-tag {
+      background: rgba(123,45,45,.08);
+      color: var(--clr-primary);
+    }
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--clr-text-soft);
+    }
+    .no-results .nr-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .no-results h3 { font-family: var(--font-serif); font-size: 1.3rem; color: var(--clr-primary); margin-bottom: .5rem; }
+    .search-tg {
+      flex: 1;
+      min-width: 200px;
+      max-width: 320px;
+      padding: .6rem 1rem;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: .9rem;
+      direction: rtl;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .search-tg:focus { border-color: var(--clr-primary); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-heb">הרב דוד מנחם</span>
+        <span class="logo-sub">רב קהילת אוריאל, מבשרת ציון</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="תפריט">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html#about">אודות</a>
+        <a href="nach.html">לימוד</a>
+        <a href="telegram.html" class="active">שיעורי טלגרם</a>
+        <a href="index.html#music">פיוט ומוזיקה</a>
+        <a href="index.html#contact">צור קשר</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="tg-page-hero">
+    <div class="container">
+      <p style="font-size:.85rem;letter-spacing:.15em;color:rgba(255,255,255,.6);margin-bottom:1rem">
+        ✈️  ערוץ הטלגרם של הרב
+      </p>
+      <h1>שיעורי טלגרם</h1>
+      <p>כל השיעורים מהערוץ באתר אחד, עם חיפוש מהיר וסינון לפי נושא</p>
+      <a href="#" class="btn btn-telegram">הצטרף לערוץ הטלגרם</a>
+    </div>
+  </div>
+
+  <!-- STICKY FILTER BAR -->
+  <div class="tg-filter-bar">
+    <div class="tg-filter-inner">
+      <span class="filter-label">סנן לפי #</span>
+      <button class="tag-btn active" data-tag="all">הכל</button>
+      <button class="tag-btn" data-tag="tehillim">#תהילים</button>
+      <button class="tag-btn" data-tag="moadim">#מועדים</button>
+      <button class="tag-btn" data-tag="nach">#נ"ך</button>
+      <button class="tag-btn" data-tag="parasha">#פרשת_שבוע</button>
+      <button class="tag-btn" data-tag="piyyut">#פיוט</button>
+      <button class="tag-btn" data-tag="hashkafa">#השקפה</button>
+      <button class="tag-btn" data-tag="machshava">#מחשבה</button>
+      <input class="search-tg" id="searchTg" type="search" placeholder="חיפוש שיעור..." />
+    </div>
+  </div>
+
+  <!-- CLASSES GRID -->
+  <section class="tg-main">
+    <div class="container">
+      <p class="tg-results-info" id="resultsInfo">מציג 0 שיעורים</p>
+      <div class="tg-full-grid" id="tgFullGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">הרב דוד מנחם</span>
+        <p>רב קהילת "אוריאל" · מבשרת ציון</p>
+        <p class="footer-verse">"תורת ה' תמימה משיבת נפש" · תהילים י"ט ח'</p>
+      </div>
+      <div class="footer-nav">
+        <h4>ניווט</h4>
+        <a href="index.html">ראשי</a>
+        <a href="nach.html">נ"ך</a>
+        <a href="index.html#music">פיוט ומוזיקה</a>
+        <a href="index.html#contact">צור קשר</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 הרב דוד מנחם · כל הזכויות שמורות</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // ── Telegram classes data ──────────────────────
+    // Replace / extend this array with real Telegram class data
+    const TG_CLASSES = [
+      { id: 1,  title: 'תהילים — פרק א\': אשרי האיש',            tags: ['tehillim','nach'],    desc: 'פתיחת ספר התהילים — "האיש" ה"אשרי" ועץ שתול על פלגי מים.', date: 'בקרוב' },
+      { id: 2,  title: 'ראש השנה — מלכויות זכרונות שופרות',      tags: ['moadim'],             desc: 'שלושת נושאי מוסף ראש השנה ומה עומד מאחוריהם.', date: 'בקרוב' },
+      { id: 3,  title: 'ימי הורפי אהבתני — ר\' ישראל נג\'ארה',  tags: ['piyyut'],             desc: 'עולמו המיסטי של נג\'ארה ומשמעות הפיוט הידוע.', date: 'בקרוב' },
+      { id: 4,  title: 'תורת מניטו — בין ספרד לאשכנז',           tags: ['hashkafa','machshava'],desc: 'הרב מניטו — גשר בין שתי עולמות.', date: 'בקרוב' },
+      { id: 5,  title: 'פרשת השבוע והזיקה לנ"ך',                 tags: ['parasha','nach'],     desc: 'כיצד מחברת פרשת השבוע אל ספרי הנביאים והכתובים?', date: 'בקרוב' },
+      { id: 6,  title: 'תהילים — פרק נ"ה: אלופי ומיודעי',        tags: ['tehillim','nach'],    desc: 'הכאב שבגילוי פני "הידידים" — דוד בודד ורדוף.', date: 'בקרוב' },
+      { id: 7,  title: 'יום כיפור — לפני ה\' תטהרו',             tags: ['moadim'],             desc: 'מה עומד מאחורי הפסוק "לפני ה\' תטהרו"?', date: 'בקרוב' },
+      { id: 8,  title: 'שיר השירים — הרימון ומשמעותו',            tags: ['nach'],               desc: 'סמל הרימון שמופיע שש פעמים — רב שכבות ורב משמעות.', date: 'בקרוב' },
+      { id: 9,  title: 'מחשבה יהודית — קדושה ויצירה',             tags: ['machshava','hashkafa'],desc: 'היצירה האנושית כשיתוף פעולה עם הבורא.', date: 'בקרוב' },
+      { id: 10, title: 'פסח — ליל הסדר ושאלות הבן',               tags: ['moadim'],             desc: 'ארבעת הבנים ומה הם מסמלים בדורנו.', date: 'בקרוב' },
+      { id: 11, title: 'תהילים — פרק צ\': ויהי נועם',             tags: ['tehillim','nach'],    desc: 'תפילת משה וחתימת הספר השלישי.', date: 'בקרוב' },
+      { id: 12, title: 'פיוט "לכה דודי" — עומק הלשון',            tags: ['piyyut'],             desc: 'ר\' שלמה אלקבץ ולשון הפיוט הנפוץ בישראל.', date: 'בקרוב' },
+    ];
+
+    function buildTgCard(cls) {
+      const tagHtml = cls.tags.map(t => `<span class="tg-tag">#${t}</span>`).join('');
+      return `
+        <div class="tg-card-full reveal" data-tags="${cls.tags.join(' ')}">
+          <div class="tg-header">
+            <span class="tg-icon">🎙️</span>
+            <div class="tg-meta">
+              <span class="tg-num">שיעור #${cls.id}</span>
+              <span class="tg-date">${cls.date}</span>
+            </div>
+          </div>
+          <h4>${cls.title}</h4>
+          <p>${cls.desc}</p>
+          <div class="tg-tags">${tagHtml}</div>
+        </div>`;
+    }
+
+    const grid        = document.getElementById('tgFullGrid');
+    const resultsInfo = document.getElementById('resultsInfo');
+    const searchTg    = document.getElementById('searchTg');
+    const tagBtns     = document.querySelectorAll('.tag-btn');
+
+    let activeTag = 'all';
+    let searchQ   = '';
+
+    function renderGrid() {
+      const filtered = TG_CLASSES.filter(cls => {
+        const tagMatch = activeTag === 'all' || cls.tags.includes(activeTag);
+        const qMatch   = !searchQ || cls.title.includes(searchQ) || cls.desc.includes(searchQ);
+        return tagMatch && qMatch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="no-results">
+            <div class="nr-icon">🔍</div>
+            <h3>לא נמצאו שיעורים</h3>
+            <p>נסה חיפוש אחר או שנה את הסינון</p>
+          </div>`;
+      } else {
+        grid.innerHTML = filtered.map(buildTgCard).join('');
+        // reveal
+        const ro = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        grid.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+      }
+
+      resultsInfo.textContent = `מציג ${filtered.length} שיעורים`;
+    }
+
+    tagBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tagBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTag = btn.dataset.tag;
+        renderGrid();
+      });
+    });
+
+    searchTg.addEventListener('input', () => {
+      searchQ = searchTg.value.trim();
+      renderGrid();
+    });
+
+    // Pre-select tag from URL param e.g. ?tag=moadim
+    const urlTag = new URLSearchParams(window.location.search).get('tag');
+    if (urlTag) {
+      const matchBtn = [...tagBtns].find(b => b.dataset.tag === urlTag);
+      if (matchBtn) {
+        tagBtns.forEach(b => b.classList.remove('active'));
+        matchBtn.classList.add('active');
+        activeTag = urlTag;
+      }
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
